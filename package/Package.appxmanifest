@@ -9,7 +9,7 @@
   <!-- CAMBIA LAS DOS PRIMERAS LINEAS POR LAS TUYAS antes de empaquetar.
 
        Publisher tiene que ser IDENTICO al sujeto de tu certificado de firma (docs/INSTALL.md
-       seccion 4): Visual Studio compara las dos cadenas y la consola tambien.
+       seccion 3): Visual Studio compara las dos cadenas y la consola tambien.
 
        Name es el nombre interno del paquete. Con el Publisher forma la FAMILIA, que es como la
        consola reconoce al juego y de la que cuelga su LocalState: ahi viven la configuracion y
@@ -18,7 +18,7 @@
   <Identity
     Name="CHANGE-ME-SuperMarioWorldUWP"
     Publisher="CN=CHANGE-ME"
-    Version="0.2.1.0" />
+    Version="0.2.3.0" />
 
   <mp:PhoneIdentity PhoneProductId="9b3e7a21-64d8-4f19-b0c7-1ea85f3d2c46" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

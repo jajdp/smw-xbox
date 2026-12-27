@@ -4,8 +4,8 @@
 
 Three things happen here, and the last two are what make this port different from a plain patch:
 
-  1. one patch over five source files, all of it behind `#ifdef SMW_UWP`, so your
-     desktop build keeps working exactly as it did;
+  1. one patch over five source files, which only takes effect with `SMW_UWP` defined, so your
+     desktop build keeps working as it did;
   2. six files that did not exist in the project are copied in — the WinRT entry point,
      the UWP helpers, the SDL2 WinRT resources and the Visual Studio project that builds the
      package;
@@ -46,10 +46,9 @@ PATCH = '01-game-src.patch'
 # (file in src/ of this repo, where it goes in the checkout, what it is)
 COPIES = (
     ('uwpfunc.cpp', 'src',
-     'The UWP helpers: the bits of the desktop host that have no equivalent inside an\n'
-     '      AppContainer -- the data folder, the file dialogs that are not there, the gamepad\n'
-     '      through Windows.Gaming.Input. Taken from the zelda3 UWP port (MIT), same engine\n'
-     '      family, and credited in NOTICE.md.'),
+     'The UWP helpers: where the data folder of the app is, creating saves\\ in it, and\n'
+     '      swapping one file for another in a single step. The first two are taken from the\n'
+     '      zelda3 UWP port (MIT), same engine family, and credited in NOTICE.md.'),
     ('uwpfunc.h', 'src', 'Its header.'),
     ('smw_uwp.vcxproj', 'src',
      'The Visual Studio project that builds and packages the UWP target: x64 only,\n'
@@ -74,7 +73,7 @@ TILES = (
 )
 TILE_COLOUR = (38, 70, 83)
 
-PATCH_WHAT = """Five source files: src/main.c, src/config.c, src/common_cpu_infra.c,\n      src/common_rtl.c and src/platform/win32/volume_control.h.\n      Everything it adds is behind #ifdef SMW_UWP: the WinRT startup path,\n      the data folder the app is allowed to write to, the gamepad, and the\n      system volume mixer compiled out (it is desktop-only COM)."""
+PATCH_WHAT = """Five source files: src/main.c, src/config.c, src/common_cpu_infra.c,\n      src/common_rtl.c and src/platform/win32/volume_control.h.\n      It takes effect with SMW_UWP defined: the WinRT startup path, the app's\n      data folder for everything the game writes, coming back from Home,\n      the frame rate counter, and the system volume mixer compiled out\n      (it is desktop-only COM)."""
 
 
 def plain_png(width, height):
@@ -190,9 +189,11 @@ def main():
     print('manifest and tiles        %d in place, %d missing' % (len(mine) - len(lacking), len(lacking)))
     if estado.startswith('stuck'):
         print('\n%s: %s' % (PATCH, estado), file=sys.stderr)
-        sys.exit('\nNothing was written. Either the checkout is not the commit this recipe was '
-                 'written\nagainst (see docs/DEPENDENCIES.md) or it has local changes in the files '
-                 'the patch touches.')
+        sys.exit('\nNothing was written. It is one of these three:\n'
+                 '  - the checkout carries the patch of an earlier version of this recipe:\n'
+                 '    docs/INSTALL.md, section 6, says how to update it;\n'
+                 '  - it is not the commit this recipe was written against (docs/DEPENDENCIES.md);\n'
+                 '  - it has changes of your own in the files the patch touches.')
 
     if a.revert:
         untouched = [p for p, data in mine if p.is_file() and p.read_bytes() == data]

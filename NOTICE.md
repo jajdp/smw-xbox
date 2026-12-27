@@ -23,9 +23,9 @@ project, and that is a **private key**; the `.gitignore` blocks it by name.
 
 | | Lines | What it is | License |
 |---|---|---|---|
-| Our own patch lines | 184 | What the patch adds to your checkout, behind `#ifdef SMW_UWP` | ours, MIT |
-| Quoted from snesrev/smw | 123 | The **context lines** a unified diff carries to know where each change goes, plus the 5 lines it removes | the project's own, MIT (`LICENSE.txt`) |
-| `uwpfunc.cpp`, `uwpfunc.h` | — | The UWP helpers, taken from the **zelda3 UWP port**, which is MIT and comes from the same engine family | MIT |
+| Our own patch lines | 243 | What the patch adds to your checkout; it takes effect with `SMW_UWP` defined | ours, MIT |
+| Quoted from snesrev/smw | 146 | The **context lines** a unified diff carries to know where each change goes, plus the 10 lines it removes | the project's own, MIT (`LICENSE.txt`) |
+| `uwpfunc.cpp`, `uwpfunc.h` | — | The UWP helpers, taken from the **zelda3 UWP port**, which is MIT and comes from the same engine family, plus one function of ours, `uwp_replace_file` | MIT |
 | `SDL_winrt_main_NonXAML.cpp`, `SDL2-WinRTResources.rc`, `SDL2-WinRTResource_BlankCursor.cur` | — | **SDL2's own** WinRT entry point and resources, unmodified | zlib |
 | `smw_uwp.vcxproj` | — | The Visual Studio project, generated here from the project's desktop one | ours, MIT |
 
