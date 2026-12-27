@@ -18,9 +18,10 @@ Series S since December 2026. The one on both today is 0.2.3.1 (2,590,750 bytes)
   changed for that console. The game's text was in Spanish there, which is something the game data brings; the program
   is this one.
 
-What has been played with a controller is the version before, 0.2.1.1, with its `smw.ini`. The current one has only been
-driven from a computer, through the Device Portal, on both consoles. It runs at 60 FPS by the counter the game itself
-draws, and that is the only thing measured.
+On the Series S, what has been played is the current package, 0.2.3.1, with its `smw.ini`: saving, going out to Home and
+coming back to the same place, with its sound. On the Series X, what has been played with a controller is the version
+before, 0.2.1.1; the current one has only been driven there from a computer, through the Device Portal. It runs at 60
+FPS by the counter the game itself draws, and that is the only thing measured.
 
 ## What this repository is
 
@@ -103,7 +104,8 @@ installed on the two consoles and driven from a computer:
 | Installing it, with its two files | Up to the map of the first world, at 60 FPS, on a Series S |
 | Updating it from 1.1.0 | With the save moved as section 6 says, it is back, the game writes to it, and it is still there after updating once more, on a Series X |
 | Coming back from Home | Cut off on the map and opened again, on both consoles: back to the same place |
-| **Not tried** with this version | A real controller, its Xbox button, and the sound when coming back |
+| With a controller, afterwards | The package those consoles have, 0.2.3.1, on a Series S: saving, going out to Home and coming back to the same place, with its sound |
+| **Not tried** with this version | A controller on a Series X, and a controller without `smw.ini` |
 
 The whole list is in [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md#how-this-was-verified).
 

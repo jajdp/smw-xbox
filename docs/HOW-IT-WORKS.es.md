@@ -92,7 +92,8 @@ todo desde un ordenador, por el Device Portal:
 | Volver de Home | Cortado en el mapa y abierto otra vez, en las dos consolas: vuelve al mismo sitio. Con el paquete que tienen esas consolas, el 0.2.3.1, también dentro de un nivel en las dos, y con otra app delante durante doce segundos en la Series X |
 | Un estado cortado por la mitad | Se descarta, y el juego empieza por el principio |
 | El mando sin `smw.ini` | Preguntado al propio `config.c` del proyecto, compilado en un ordenador: la 1.1.0 lo deja apagado y esta versión encendido, y un `smw.ini` que lo apague lo sigue apagando |
-| **Sin probar** con esta versión | Un mando de verdad, su botón Xbox y el sonido al volver |
+| Con mando, después | El paquete que tienen esas consolas, el 0.2.3.1, con su `smw.ini`, en una Series S: guardar, salir a Home y volver al mismo sitio, con su sonido. La segunda fila dice en qué se distingue del de la receta |
+| **Sin probar** con esta versión | Un mando en una Series X, y un mando sin `smw.ini` en cualquiera de las dos |
 
 ## Sobre el idioma
 

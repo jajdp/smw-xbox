@@ -91,7 +91,8 @@ from a computer, through the Device Portal:
 | Coming back from Home | Cut off on the map and opened again, on both consoles: back to the same place. With the package those consoles have, 0.2.3.1, also inside a level on both, and with another app in front for twelve seconds on the Series X |
 | A state cut in half | It is discarded, and the game starts from the beginning |
 | The controller without `smw.ini` | Asked to the project's own `config.c`, compiled on a computer: 1.1.0 leaves it off and this version on, and a `smw.ini` that turns it off still does |
-| **Not tried** with this version | A real controller, its Xbox button, and the sound when coming back |
+| With a controller, afterwards | The package those consoles have, 0.2.3.1, with its `smw.ini`, on a Series S: saving, going out to Home and coming back to the same place, with its sound. The second row says how it differs from the recipe's |
+| **Not tried** with this version | A controller on a Series X, and a controller without `smw.ini` on either |
 
 ## A note on language
 
