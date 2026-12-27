@@ -17,12 +17,29 @@ en una consola vive con unas reglas que una compilación de escritorio nunca se 
   COM solo de escritorio: se compila fuera y manda el volumen de la consola.
 - **El mando viene de otro sitio.** `uwpfunc.cpp` lo lee por `Windows.Gaming.Input`.
 
+## Volver de Home
+
+Una consola en modo desarrollador no suspende el juego cuando pulsas el botón Xbox: lo **termina**, y el aviso que da no
+deja tiempo a guardar. El proyecto ya sabe guardar su estado entero y cargarlo al arrancar, así que lo que añade el parche
+es guardarlo cada diez segundos, con el cuadro ya completo: bastante a menudo para perder poco y no tanto como para
+castigar el disco.
+
+Un estado solo le vale a la compilación que lo escribió. A su lado va una marca con la ruta del ejecutable, que en una
+consola lleva la versión del paquete, y un estado con otra marca se descarta: después de actualizar, el juego empieza por
+el principio, con la partida del propio cartucho intacta.
+
+Aquí con eso no bastaba. La versión de escritorio corre a la vez el código original y el decompilado, y los compara; en la
+consola solo corre el decompilado, que es lo que permite los 60 FPS, y dibuja en su propia copia de la imagen. El estado
+guardaba la otra copia, que en ese modo no actualiza nadie, así que volvía con el fondo vacío y Mario hecho un bloque de
+colores. `SaveSnesState` copia antes la que está en uso.
+
 ## SDL2 hay que compilarlo, no descargarlo
 
 Este es el paso que pilla a todo el mundo. Los binarios de escritorio de SDL2 no se pueden usar
 dentro de un AppContainer: importan bibliotecas que no están y les falta el backend de vídeo de
-WinRT. Así que el 2.26.3 se vendoriza **en fuente** dentro de la copia y se compila con el
-proyecto, retargeteado al toolset v143.
+WinRT. Así que el 2.26.3 va **en código fuente** dentro de la copia y se compila con el proyecto. Su
+archivo de proyecto pide las herramientas de Visual Studio 2019, y `/p:PlatformToolset=v143` en la
+orden hace que use las de 2022 sin tocarlo.
 
 De SDL2 no se redistribuye nada en este repositorio salvo su propio punto de entrada de WinRT y dos
 archivos de recursos, sin modificar y bajo su licencia zlib (ver [`../NOTICE.es.md`](../NOTICE.es.md)).
@@ -37,22 +54,19 @@ marcar a mano.
 
 ## Cómo se verificó esto
 
-No leyéndolo. Sobre un **clon nuevo de `snesrev/smw` en `eae20c6`**, el 2026-10-14:
+No leyéndolo. El 2026-12-26 se siguió entero [`docs/INSTALL.es.md`](INSTALL.es.md) desde una carpeta vacía, con un
+clon nuevo de `snesrev/smw` en `eae20c6` y el zip de SDL2 tal como está publicado:
 
-| Qué se midió | Resultado |
+| Qué se comprobó | Resultado |
 |---|---|
-| El parche aplica a una copia limpia | Sí, limpio, comprobado con `git apply --check` antes de escribir |
-| El árbol que produce la receta, contra el árbol del que salió el paquete instalado | **5 de 5 archivos parcheados idénticos, byte a byte**, y **5 de 5 archivos copiados idénticos** |
-| Idempotencia | Una segunda corrida dice que todo está en su sitio y no escribe nada |
-| `--revert` | Revierte el parche y quita los archivos copiados |
-
-Lo que **no** se vuelve a medir aquí es la salida de MSBuild. El paquete de las consolas
-(0.1.1.1, 2 589 735 bytes) se construyó con este mismo árbol; rehacerlo necesita el
-árbol de SDL2 vendorizado, que este repositorio no puede llevar. Así que lo que se afirma es
-preciso: la receta reproduce el árbol. El resto es el compilador de Visual Studio haciendo su
-trabajo.
+| El parche aplica a una copia limpia | Sí, con `git apply --check` primero |
+| El árbol que deja la receta, contra el árbol del que salió el paquete de las consolas | Los seis archivos copiados y 3 de los 5 parcheados son idénticos; `src/common_rtl.c` y `src/main.c` cambian en lo que arregla la 1.1.0 y en la redacción de un comentario |
+| Compilar, empaquetar y firmar | Sí: 23 segundos desde cero, SDL2 incluido, y el paquete sale firmado |
+| El paquete que sale | Instalado en una Series S, con sus datos subidos como dice el apartado 5: llega a la pantalla del título, a 60 FPS. Con este no se pasó de ahí; con el que se ha jugado es con el 0.2.1.1 |
+| Volver de Home | En una Series X se cortó el juego durante la pantalla del título y se volvió a abrir: volvió a la misma escena y siguió |
+| Una segunda pasada de `apply_uwp.py` | Dice que todo está en su sitio y no escribe nada |
+| `--revert` | Lo deshace todo y deja la copia como estaba |
 
 ## Sobre el idioma
 
-El código que añade esta receta lleva sus comentarios en inglés, como el proyecto en el que entra.
-Esta documentación está en inglés y en español.
+Los comentarios que añade esta receta al código están en español. Esta documentación está en inglés y en español.

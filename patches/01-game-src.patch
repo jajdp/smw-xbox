@@ -20,7 +20,7 @@ index 478642d..9471cc7 100644
  extern int g_got_mismatch_count;
  
 diff --git a/src/common_rtl.c b/src/common_rtl.c
-index 4556a34..34b5dd4 100644
+index 4556a34..c348550 100644
 --- a/src/common_rtl.c
 +++ b/src/common_rtl.c
 @@ -1,4 +1,7 @@
@@ -31,7 +31,21 @@ index 4556a34..34b5dd4 100644
  #include "common_cpu_infra.h"
  #include "smw_spc_player.h"
  #include "util.h"
-@@ -457,6 +460,12 @@ bool RtlRunFrame(uint32 inputs) {
+@@ -60,6 +63,13 @@ static void LoadSnesState(SaveLoadInfo *sli) {
+ }
+ 
+ static void SaveSnesState(SaveLoadInfo *sli) {
++#ifdef SMW_UWP
++  /* Volver donde lo dejaste: aquí solo corre el código decompilado (RM_MINE), que pinta en
++   * `g_my_ppu`. El estado guarda `g_snes->ppu`, que en ese modo no lo actualiza nadie: salía con la
++   * memoria de vídeo a cero, y al volver había fondo liso y Mario era un bloque de colores. */
++  if (g_ppu == g_my_ppu)
++    ppu_copy(g_snes->ppu, g_my_ppu);
++#endif
+   snes_saveload(g_snes, sli);
+ }
+ 
+@@ -457,6 +467,12 @@ bool RtlRunFrame(uint32 inputs) {
  
  void RtlSaveSnapshot(const char *filename, bool saving_with_bug) {
    FILE *f = fopen(filename, "wb");
@@ -44,7 +58,7 @@ index 4556a34..34b5dd4 100644
    RtlApuLock();
    RtlSaveMusicStateToRam_Locked();
    StateRecorder_Save(&state_recorder, f, saving_with_bug);
-@@ -512,18 +521,28 @@ void RtlSaveLoad(int cmd, int slot) {
+@@ -512,18 +528,28 @@ void RtlSaveLoad(int cmd, int slot) {
      else
        sprintf(name, "saves/%s_save%d.sav", g_rtl_game_info->title, slot);
    }
@@ -134,7 +148,7 @@ index a63d286..8d0ff36 100644
 +#endif
  }
 diff --git a/src/main.c b/src/main.c
-index da046dd..7689697 100644
+index da046dd..77c1bc7 100644
 --- a/src/main.c
 +++ b/src/main.c
 @@ -31,6 +31,10 @@
@@ -217,7 +231,7 @@ index da046dd..7689697 100644
  #endif
    argc--, argv++;
    const char *config_file = NULL;
-@@ -474,6 +513,43 @@ error_reading:;
+@@ -474,6 +513,39 @@ error_reading:;
    for (int i = 0; i < SDL_NumJoysticks(); i++)
      OpenOneGamepad(i);
  
@@ -225,22 +239,18 @@ index da046dd..7689697 100644
 +  /* Volver donde lo dejaste: en la consola esto va siempre encendido. No se puede dejar puesto en
 +   * el .ini porque el juego lo reescribe con sus propios valores al arrancar. */
 +  g_config.autosave = true;
-+  /* Estado de otra version: un estado guardado por OTRO binario no se puede restaurar. El
-+   * usuario lo vio el 2026-10-06: tras actualizar el juego, Mario salía como un bloque de
-+   * colores porque se recargaba el estado de la versión anterior. Se marca el estado con la
-+   * fecha y hora de compilación —cambia en cada build— y si no casa, se descarta. */
++  /* Estado de otra version: un estado solo le vale al binario que lo escribió. Se marca con la
++   * ruta del ejecutable, que en UWP lleva dentro la versión del paquete, y si no casa se descarta.
++   * No vale `__DATE__ " " __TIME__`: eso solo cambia si se recompila ESTE archivo. */
 +  {
-+    /* La marca es la RUTA del ejecutable, que en UWP lleva dentro la versión del paquete.
-+     * No vale `__DATE__ " " __TIME__`: eso solo cambia si se recompila ESTE archivo, y al
-+     * tocar otro la marca se quedaba igual (comprobado el 2026-10-06). */
 +    char kSello[512] = { 0 };
 +    GetModuleFileNameA(NULL, kSello, (unsigned long)(sizeof kSello - 1));
-+    char leido[64] = { 0 }, ruta_marca[512], ruta_est[512];
++    /* `leido`, del mismo tamaño que la ruta: con 64 se leía cortada, no casaba nunca y el estado
++     * se descartaba en cada arranque. */
++    char leido[512] = { 0 }, ruta_marca[512], ruta_est[512];
 +    FILE *m;
 +    /* Rutas ABSOLUTAS: en la consola el directorio de trabajo no es la carpeta de datos, así
-+     * que `fopen("saves/...")` no abre nada —ni lee, ni escribe, ni borra—. Es el mismo fallo
-+     * que ya se corrigió para el estado, y por repetirlo aquí la salvaguarda no hizo nada y
-+     * el usuario vio los sprites rotos dos veces. */
++     * que `fopen("saves/...")` no abre nada: ni lee, ni escribe, ni borra. */
 +    uwp_get_localfolder("saves/suspension.marca", ruta_marca);
 +    uwp_get_localfolder("saves/save0.sav", ruta_est);
 +    m = fopen(ruta_marca, "rb");
@@ -261,7 +271,7 @@ index da046dd..7689697 100644
    if (g_config.autosave)
      HandleCommand(kKeys_Load + 0, true);
  
-@@ -507,6 +583,16 @@ error_reading:;
+@@ -507,6 +579,16 @@ error_reading:;
          break;
        case SDL_CONTROLLERBUTTONDOWN:
        case SDL_CONTROLLERBUTTONUP: {
@@ -278,7 +288,7 @@ index da046dd..7689697 100644
          gi = GetGamepadInfo(event.cbutton.which);
          if (gi) {
            int b = RemapSdlButton(event.cbutton.button);
-@@ -595,6 +681,26 @@ error_reading:;
+@@ -595,6 +677,26 @@ error_reading:;
          lastTick = curTick;
        }
      }
@@ -305,7 +315,7 @@ index da046dd..7689697 100644
    }
  
    if (g_config.autosave)
-@@ -907,6 +1013,15 @@ static void LoadAssets() {
+@@ -907,6 +1009,15 @@ static void LoadAssets() {
    for (int i = 0; i < 2 && data == NULL; i++)
      data = ReadWholeFile(kAssetFileCandidates[i], &length);
  
