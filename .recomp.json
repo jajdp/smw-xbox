@@ -1,0 +1,45 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Super Mario World",
+  "wikidata": "Q853143",
+  "system": "SNES",
+  "type": "port",
+  "original": {
+    "region": "USA",
+    "serial": "SNS-MW-USA",
+    "sha1": "6b47bb75d16514b6a476aa0c73a683a2a4c18765",
+    "crc32": "b19ed489",
+    "size": 524288
+  },
+  "project": "snesrev/smw for Xbox (UWP port)",
+  "status": "playable",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": "Sdl2",
+  "approach": "UWP port of snesrev/smw, built from the decompiled code; window, controller and sound go through SDL2.",
+  "started": "2026-09-05",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original project",
+      "url": "https://github.com/snesrev/smw"
+    }
+  ],
+  "help": [
+    "Play it to the end and report how it went"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "platformer",
+    "60fps"
+  ],
+  "notes": "This is a port: the PC game is snesrev/smw. This repository has what the Xbox needs, as a recipe to build it, with no executables. It has been played with a controller on Series X since September 2026 and on Series S since December, at 60 FPS, and even if the console closes it in the background, it picks up where you left off. Still to do: play it to the end on the console."
+}
