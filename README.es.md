@@ -4,7 +4,7 @@ Cómo coger la decompilación [snesrev/smw](https://github.com/snesrev/smw) de *
 Nintendo, 1990) y hacerla correr **en una Xbox Series X o Series S en modo desarrollador**, como un
 paquete UWP que compilas y firmas tú.
 
-*(English: [README.md](README.md))*
+*(English: [README.md](README.md))* · **[¿Algo falla?](#algo-falla)**
 
 No es una teoría: el paquete construido con esta receta corre en una Xbox Series X desde el 2026-09-05, y en una Series S
 desde diciembre de 2026. El que tienen hoy las dos es el 0.2.3.1 (2 590 750 bytes).
@@ -108,6 +108,17 @@ salieron se instalaron en las dos consolas y se manejaron desde un ordenador:
 | **Sin probar** con esta versión | Un mando en una Series X, y un mando sin `smw.ini` |
 
 La lista entera está en [`docs/HOW-IT-WORKS.es.md`](docs/HOW-IT-WORKS.es.md#cómo-se-verificó-esto).
+
+## ¿Algo falla?
+
+**[Avísanos aquí](https://github.com/jajdp/smw-xbox/issues/new/choose)**, tanto si es el juego como si es un paso de la guía. El formulario
+pide tu versión, dónde juegas, cómo se repite y **una prueba: una foto o un vídeo**. Sin ella solo podemos adivinar.
+
+- **Una foto o un vídeo**: este juego no deja ningún registro en la consola, y es lo que ayuda. Con el móvil vale. El portal también hace
+  fotos, en **Media capture** → **Capture Screenshot**.
+- **Tu partida**, si puedes, dentro de un `.zip`: los archivos de `LocalState\saves`. Nos ahorra jugar hasta ahí.
+
+Si te va bien, también hay un formulario para decirlo: es lo que menos sabemos.
 
 ## Créditos y licencia
 

@@ -192,3 +192,5 @@ or without that file, but upload it all the same, as in section 5: it carries th
 | `Failed to read smw_assets.dat` | `smw_assets.dat` is not in `LocalState`, or it was uploaded inside a zip (section 5) |
 | The game opens and the controller does nothing | It is 1.1.0 or earlier, and `smw.ini` is not in `LocalState`: upload it (section 5) or update (section 6) |
 | After updating, the game has no save | It is in the folder of the old version: section 6 moves it |
+
+If what happens to you is not in the table, [tell us](../README.md#something-fails).

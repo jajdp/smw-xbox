@@ -195,3 +195,5 @@ archivo o sin él, pero súbelo igualmente, como en el apartado 5: lleva el rest
 | `Failed to read smw_assets.dat` | `smw_assets.dat` no está en `LocalState`, o se subió dentro de un zip (apartado 5) |
 | El juego se abre y el mando no hace nada | Es la 1.1.0 o anterior, y el `smw.ini` no está en `LocalState`: súbelo (apartado 5) o actualiza (apartado 6) |
 | Después de actualizar, el juego no tiene partida | Está en la carpeta de la versión vieja: el apartado 6 la mueve |
+
+Si lo que te pasa no está en la tabla, [avísanos](../README.es.md#algo-falla).

@@ -4,7 +4,7 @@ How to take the [snesrev/smw](https://github.com/snesrev/smw) decompilation of *
 Nintendo, 1990) and run it **on an Xbox Series X or Series S in Developer Mode**, as a UWP package
 you build and sign yourself.
 
-*(Español: [README.es.md](README.es.md))*
+*(Español: [README.es.md](README.es.md))* · **[Something fails?](#something-fails)**
 
 It is not a theory: the package built with this recipe has been running on an Xbox Series X since 2026-09-05, and on a
 Series S since December 2026. The one on both today is 0.2.3.1 (2,590,750 bytes).
@@ -108,6 +108,17 @@ installed on the two consoles and driven from a computer:
 | **Not tried** with this version | A controller on a Series X, and a controller without `smw.ini` |
 
 The whole list is in [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md#how-this-was-verified).
+
+## Something fails?
+
+**[Tell us here](https://github.com/jajdp/smw-xbox/issues/new/choose)**, whether it is the game or a step of the guide. The form asks for
+your version, where you play, how to repeat it and **one proof: a picture or a video**. Without it we can only guess.
+
+- **A picture or a video**: this game leaves no log on the console, so that is what helps. One from your phone is fine. The portal takes
+  pictures too, in **Media capture** → **Capture Screenshot**.
+- **Your save**, if you can, inside a `.zip`: the files in `LocalState\saves`. It spares us playing up to that point.
+
+If it works well for you, there is a form to say so too: it is what we know least about.
 
 ## Credits and license
 

@@ -2,6 +2,15 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.1.3 — 2027-01-02
+
+Only the documentation changes. Coming from 1.1.2, there is nothing to do.
+
+### Added
+
+- **Where to tell us that something fails.** The README has a section for it, **Something fails?**, with the link to the form and what to
+  send with it. The form asks for what it takes to find a fault: the version, where it happens, how to repeat it and one proof.
+
 ## 1.1.2 — 2026-12-27
 
 Nothing changes in the recipe: only the documentation does. Coming from 1.1.1, there is nothing to do.
